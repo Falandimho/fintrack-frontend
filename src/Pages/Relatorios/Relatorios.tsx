@@ -1,8 +1,15 @@
-// import * as Styled from "./Relatorios.styles";
+import * as Styled from "./Relatorios.styles";
 
 export function Relatorios() {
   return (
-        <div>Hello world</div>
+        <Styled.CardContainer>
+            <Styled.CardRelatorios>
+                <p>Receitas vs Despesas</p>
+            </Styled.CardRelatorios>
+            <Styled.CardRelatorios>
+                <p>Despesas por categoria</p>
+            </Styled.CardRelatorios>
+        </Styled.CardContainer>
 
   );
 }
