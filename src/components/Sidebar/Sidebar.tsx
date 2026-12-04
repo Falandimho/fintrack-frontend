@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { NavLink } from "react-router";
 import * as Styled from "./Sidebar.styles.tsx";
 import {
   ChartColumn,
@@ -10,7 +10,6 @@ import {
 } from "lucide-react";
 
 export function Sidebar() {
-  const [activeItem, setActiveItem] = useState("Relatórios");
   const items = [
     {
       label: "Relatórios",
@@ -52,22 +51,23 @@ export function Sidebar() {
               const Icon = item.icon;
 
               return (
-                <li>
-                  <Styled.SidebarLink
-                    key={item.path}
-                    $active={activeItem === item.label}
-                    onClick={() => setActiveItem(item.label)}
-                  >
-                    <Icon size={16} />
-                    {item.label}
-                  </Styled.SidebarLink>
+                <li key={item.path}>
+                  <NavLink to={item.path} end={item.path === "/"}>
+                  {({isActive}) => (
+                    <Styled.SidebarLink as="span" $active={isActive}>
+                      <Icon size={16} />
+                      {item.label}
+                    </Styled.SidebarLink>
+                  )}
+                  </NavLink>
                 </li>
               );
             })}
           </Styled.SidebarList>
         </Styled.SidebarItemContainer>
         <Styled.ProfileContainer>
-            <UserCog/>
+          <UserCog />
+          <p>Anthony</p>
         </Styled.ProfileContainer>
       </Styled.Sidebar>
     </>

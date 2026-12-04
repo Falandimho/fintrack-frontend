@@ -36,8 +36,7 @@ export const SidebarTitle = styled.div`
 
 export const SidebarLogo = styled.div`
   background-color: var(--foreground);
-  border-radius: var(--radius)
-  padding: 
+  border-radius: var(--radius);
 `;
 
 export const SidebarItemContainer = styled.div`
@@ -91,6 +90,10 @@ export const Nav = styled.div`
 export const ProfileContainer = styled.div`
   margin-top: auto;
   width: 100%;
-  border: 1px solid;
   padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-weight: var(--font-semi-bold);
+  font-size: var(--text-sm);
 `;
